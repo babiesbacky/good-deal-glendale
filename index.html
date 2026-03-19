@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Deal Glendale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; color: #1a1a1a; background: #faf9f7; }
+    .hero { background: #1a2e1a; color: #f5f0e8; padding: 4rem 2rem 3rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 40px); }
+    .badge { display: inline-block; background: #c8a951; color: #1a2e1a; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 1.2rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.8rem; }
+    .hero h1 span { color: #c8a951; }
+    .hero p { font-size: 1rem; color: rgba(245,240,232,0.75); max-width: 480px; margin: 0 auto 1.8rem; line-height: 1.7; }
+    .hero-cta { display: inline-block; background: #c8a951; color: #1a2e1a; padding: 13px 30px; font-weight: 500; font-size: 0.95rem; border-radius: 3px; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; text-decoration: none; }
+    .info-strip { background: #1a2e1a; color: #f5f0e8; padding: 1.5rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; text-align: center; }
+    .info-item .val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #c8a951; }
+    .info-item .lbl { font-size: 0.75rem; color: rgba(245,240,232,0.6); margin-top: 4px; }
+    .section { padding: 2.5rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .section-sub { font-size: 0.85rem; color: #888; margin-bottom: 1.5rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+    .tag { padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid #ccc; color: #666; background: white; transition: all 0.15s; }
+    .tag.active, .tag:hover { background: #1a2e1a; color: #f5f0e8; border-color: #1a2e1a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .card-wrap { position: relative; }
+    .card { background: #fff; border: 0.5px solid #e0ddd6; border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .card-img { width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; background: #f5f3ee; }
+    .card-body { padding: 0.85rem 1rem; }
+    .card-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 4px; }
+    .card-desc { font-size: 0.78rem; color: #888; margin-bottom: 10px; line-height: 1.4; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: #1a6b1a; }
+    .condition { font-size: 10px; padding: 3px 8px; border-radius: 3px; font-weight: 500; }
+    .cond-mint { background: #eaf3de; color: #3b6d11; }
+    .cond-good { background: #faeeda; color: #633806; }
+    .sold-badge { position: absolute; top: 8px; right: 8px; background: #e24b4a; color: white; font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 3px; }
+    .divider { height: 0.5px; background: #e0ddd6; margin: 0 1.5rem; }
+    .contact-wrap { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+    .contact { background: #f5f3ee; border-radius: 12px; padding: 1.5rem; border: 0.5px solid #e0ddd6; }
+    .contact h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1rem; }
+    .contact-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 0.88rem; }
+    .contact-icon { width: 30px; height: 30px; border-radius: 50%; background: #1a2e1a; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .btn-contact { display: block; width: 100%; margin-top: 1.2rem; padding: 12px; background: #1a2e1a; color: #f5f0e8; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem; cursor: pointer; text-align: center; text-decoration: none; }
+    .footer { text-align: center; padding: 1.5rem; font-size: 0.78rem; color: #999; border-top: 0.5px solid #e0ddd6; margin-top: 2rem; }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.4rem; }
+      .info-strip { grid-template-columns: repeat(3,1fr); }
+      .grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="badge">Glendale, CA · Moving Sale</div>
+    <h1>Good Deal<br><span>Glendale</span></h1>
+    <p>Premium quality items from a well-kept home — priced to move fast. Everything is clean, cared for, and ready for its next chapter.</p>
+    <a href="#items" class="hero-cta">Browse All Items</a>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-item"><div class="val">20+</div><div class="lbl">Items available</div></div>
+    <div class="info-item"><div class="val">30%</div><div class="lbl">Below retail price</div></div>
+    <div class="info-item"><div class="val">Cash</div><div class="lbl">Preferred payment</div></div>
+  </div>
+
+  <div class="section" id="items">
+    <div class="section-title">Browse Items</div>
+    <div class="section-sub">All items are in excellent condition — see for yourself</div>
+    <div class="tag-row">
+      <div class="tag active" onclick="filterItems('all', this)">All</div>
+      <div class="tag" onclick="filterItems('furniture', this)">Furniture</div>
+      <div class="tag" onclick="filterItems('electronics', this)">Electronics</div>
+      <div class="tag" onclick="filterItems('kitchen', this)">Kitchen</div>
+      <div class="tag" onclick="filterItems('decor', this)">Decor</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="contact-wrap">
+    <div class="contact">
+      <h3>Get in Touch</h3>
+      <div class="contact-row"><div class="contact-icon">📍</div><span>Glendale, CA 91205 (exact address on inquiry)</span></div>
+      <div class="contact-row"><div class="contact-icon">📱</div><span>(818) 555-0192 — text preferred</span></div>
+      <div class="contact-row"><div class="contact-icon">✉️</div><span>gooddealglendale@gmail.com</span></div>
+      <div class="contact-row"><div class="contact-icon">🕐</div><span>Available weekends · 9am – 5pm</span></div>
+      <a href="mailto:gooddealglendale@gmail.com" class="btn-contact">Send a Message</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    Good Deal Glendale · All items sold as-is · No returns · Cash or Venmo only
+  </div>
+
+  <script>
+    const items = [
+      {id:1, name:'Leather Sofa', desc:'3-seat, dark brown, barely used', price:350, cat:'furniture', emoji:'🛋️', cond:'mint', sold:false},
+      {id:2, name:'Coffee Table', desc:'Solid oak, minimalist design', price:120, cat:'furniture', emoji:'🪑', cond:'mint', sold:false},
+      {id:3, name:'Samsung 55" TV', desc:'4K Smart TV, 2022 model', price:280, cat:'electronics', emoji:'📺', cond:'mint', sold:false},
+      {id:4, name:'KitchenAid Mixer', desc:'5-qt stand mixer, barely used', price:180, cat:'kitchen', emoji:'🍳', cond:'mint', sold:false},
+      {id:5, name:'Bookshelf', desc:'Walnut finish, 5 shelves', price:95, cat:'furniture', emoji:'📚', cond:'good', sold:false},
+      {id:6, name:'Nespresso Machine', desc:'With milk frother, all pods included', price:85, cat:'kitchen', emoji:'☕', cond:'mint', sold:true},
+      {id:7, name:'Floor Lamp', desc:'Brushed gold, adjustable arm', price:65, cat:'decor', emoji:'💡', cond:'mint', sold:false},
+      {id:8, name:'Dining Set', desc:'4 chairs + table, white wood', price:420, cat:'furniture', emoji:'🪑', cond:'good', sold:false},
+      {id:9, name:'Ceramic Vases', desc:'Set of 3, artisan-made', price:45, cat:'decor', emoji:'🏺', cond:'mint', sold:false},
+      {id:10, name:'Bluetooth Speaker', desc:'Bose SoundLink, excellent sound', price:110, cat:'electronics', emoji:'🔊', cond:'mint', sold:false},
+    ];
+
+    function renderItems(cat) {
+      const grid = document.getElementById('grid');
+      const filtered = cat === 'all' ? items : items.filter(i => i.cat === cat);
+      grid.innerHTML = filtered.map(item => `
+        <div class="card-wrap">
+          <div class="card">
+            <div class="card-img">${item.emoji}</div>
+            <div class="card-body">
+              <div class="card-name">${item.name}</div>
+              <div class="card-desc">${item.desc}</div>
+              <div class="card-footer">
+                <div class="price">$${item.price}</div>
+                <div class="condition ${item.cond === 'mint' ? 'cond-mint' : 'cond-good'}">${item.cond === 'mint' ? 'Like new' : 'Good'}</div>
+              </div>
+            </div>
+          </div>
+          ${item.sold ? '<div class="sold-badge">SOLD</div>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function filterItems(cat, el) {
+      document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderItems(cat);
+    }
+
+    renderItems('all');
+  </script>
+</body>
+</html>
